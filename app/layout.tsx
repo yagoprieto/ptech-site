@@ -8,8 +8,8 @@ const _inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const _playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-serif", weight: ["500", "600", "700"] })
 
 export const metadata: Metadata = {
-  title: "Tech Collective - Tecnologia que Impulsiona Seu Negócio",
-  description: "Soluções completas em TI, Marketing Digital e Desenvolvimento para empresas que querem crescer",
+  title: "P-tech - Tecnologia que Impulsiona Seu Negócio",
+  description: "Soluções completas em TI, Marketing Digital e Desenvolvimento, Tráfego Pago e Sistemas sob medida",
   generator: "v0.app",
   icons: {
     icon: [

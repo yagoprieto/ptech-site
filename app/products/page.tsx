@@ -5,7 +5,6 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { 
   CheckCircle2, 
-  Play, 
   ShieldCheck, 
   ArrowRight, 
   Activity, 
@@ -24,6 +23,7 @@ const products = [
     description: 'Sistema completo para gerenciar estoque com alertas e preços em tempo real. Solução ideal para organizar o financeiro e fidelizar clientes com facilidade.',
     primaryColor: 'text-emerald-500',
     accentBg: 'bg-emerald-50/50',
+    videoPath: '/videos/vendas.mp4',
     stat: { label: 'LUCRO REAL', value: '100%', icon: <Activity className="w-4 h-4" /> },
     features: ['Frente de Caixa intuitiva', 'Controle de estoque com alertas', 'Preços em tempo real', 'Vendas fiadas', 'Faturamento vs. Gastos']
   },
@@ -34,19 +34,42 @@ const products = [
     description: 'Interface limpa para registrar despesas, acompanhar fluxo de caixa e gerar relatórios em PDF. Organize reuniões e atas com praticidade.',
     primaryColor: 'text-blue-500', 
     accentBg: 'bg-blue-50/50',
-    stat: { label: 'CONDOMÍNIOS', value: '+500', icon: <LayoutDashboard className="w-4 h-4" /> },
+    videoPath: '/videos/sindico.mp4',
+    stat: { label: 'CONDOMÍNIOS', value: '+25', icon: <LayoutDashboard className="w-4 h-4" /> },
     features: ['Despesas e cobranças', 'Saldo e fluxo de caixa', 'Relatórios em PDF', 'Reuniões e atas', 'Comunicação com moradores']
   }
 ];
 
 const testimonials = [
-  { name: "Ricardo Mendes", role: "Varejo", text: "O controle de vendas fiadas mudou meu jogo. Sei exatamente meu lucro no fim do mês." },
-  { name: "Ana Paula Souza", role: "Síndica", text: "Gerar o PDF das contas para os moradores nunca foi tão rápido e profissional." },
-  { name: "Marcos Silva", role: "Comércio", text: "Sistema leve, rápido e o suporte de 30 dias me ajudou muito na implantação." },
-  { name: "Carla Dias", role: "Administradora", text: "A interface é muito limpa. Meus funcionários aprenderam a usar o PDV em minutos." }
+  { 
+    name: "Márcio Mendes", 
+    role: "Itatiaia 304", 
+    text: "O controle de vendas fiadas mudou meu jogo. Sei exatamente meu lucro no fim do mês.",
+    image: "/images/itatiaia.png" 
+  },
+  { 
+    name: "Ana Paula Souza", 
+    role: "Ed. Florentina", 
+    text: "Gerar o PDF das contas para os moradores nunca foi tão rápido e profissional.",
+    image: "/images/rotaserra.png"
+  },
+  { 
+    name: "Elias Junior", 
+    role: "Barbearia Elias Jr.", 
+    text: "Sistema leve, rápido e o suporte de 30 dias me ajudou muito na implantação.",
+    image: "/images/eliasjr.png"
+  },
+  { 
+    name: "Carla Dias", 
+    role: "Empório Vó Iracema", 
+    text: "A interface é muito limpa. Meus funcionários aprenderam a usar o PDV em minutos.",
+    image: "/images/voiracema.png"
+  }
 ];
 
 export default function ProductPage() {
+  const whatsappUrl = "https://wa.me/5531992550454";
+
   return (
     <div className="min-h-screen bg-background font-sans selection:bg-green-100">
       <Header />
@@ -69,13 +92,16 @@ export default function ProductPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-              {/* VIDEO */}
-              <div className="md:col-span-7 row-span-2 group relative bg-card rounded-[1.5rem] border border-border shadow-sm overflow-hidden min-h-[400px]">
-                <div className="absolute inset-0 bg-muted/20 flex items-center justify-center">
-                  <div className="bg-background/90 backdrop-blur-sm p-5 rounded-full shadow-sm border border-border group-hover:bg-green-500 group-hover:text-white transition-all">
-                    <Play className="w-6 h-6 fill-current" />
-                  </div>
-                </div>
+              
+              {/* VIDEO PREVIEW */}
+              <div className="md:col-span-7 row-span-2 relative bg-black rounded-[1.5rem] border border-border shadow-sm overflow-hidden min-h-[400px]">
+                <video 
+                  autoPlay muted loop playsInline preload="auto"
+                  className="w-full h-full object-contain bg-black"
+                >
+                  <source src={product.videoPath} type="video/mp4" />
+                </video>
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/20 to-transparent" />
               </div>
 
               {/* RESUMO */}
@@ -103,9 +129,12 @@ export default function ProductPage() {
                 <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest mt-1">{product.stat.label}</span>
               </div>
               
-              {/* COMPRA (REFINADO) */}
+              {/* COMPRA - PAGAMENTO ÚNICO */}
               <div className="md:col-span-9 bg-card rounded-[1.5rem] border-2 border-green-500/10 p-7 shadow-lg shadow-green-500/5 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div>
+                  <div className="inline-block bg-green-100 text-green-700 text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest mb-2">
+                    Pagamento Único
+                  </div>
                   <div className="flex items-baseline gap-1">
                     <span className="text-lg font-bold text-muted-foreground">R$</span>
                     <span className="text-4xl font-black text-foreground tracking-tighter">699,90</span>
@@ -118,10 +147,10 @@ export default function ProductPage() {
                 </div>
 
                 <div className="flex flex-col gap-2 w-full md:w-auto">
-                  <Button onClick={() => window.open("https://wa.me/5531992550454", "_blank")} className="h-12 px-8 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl transition-all">
+                  <Button onClick={() => window.open(whatsappUrl, "_blank")} className="h-12 px-8 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-green-500/20">
                     Invista Agora <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
-                  <p className="text-[9px] text-center text-muted-foreground">Opcional: Suporte mensal por R$ 29,90 após 30 dias.</p>
+                  <p className="text-[9px] text-center text-muted-foreground uppercase tracking-tight">Sem mensalidades obrigatórias.</p>
                 </div>
               </div>
             </div>
@@ -129,23 +158,34 @@ export default function ProductPage() {
         ))}
       </main>
 
-      {/* --- NOVA SEÇÃO DE DEPOIMENTOS (ESTILO ABACATEPAY) --- */}
+      {/* SEÇÃO DE DEPOIMENTOS OTIMIZADA */}
       <section className="bg-muted/30 py-24 border-y border-border overflow-hidden">
         <div className="max-w-[1100px] mx-auto px-6 mb-12">
           <h2 className="text-2xl font-bold text-foreground mb-2">Quem já utiliza</h2>
-          <p className="text-sm text-muted-foreground">Feedback real de quem profissionalizou sua gestão com nossos sistemas.</p>
+          <p className="text-sm text-muted-foreground">Feedback real de quem profissionalizou sua gestão.</p>
         </div>
 
-        {/* Marquee effect container */}
         <div className="flex gap-6 animate-marquee hover:[animation-play-state:paused] whitespace-nowrap">
           {[...testimonials, ...testimonials].map((t, i) => (
             <div key={i} className="min-w-[300px] bg-card p-6 rounded-2xl border border-border shadow-sm flex flex-col justify-between">
               <Quote className="w-5 h-5 text-green-500/20 mb-4" />
               <p className="text-sm text-foreground font-medium mb-6 whitespace-normal leading-relaxed">"{t.text}"</p>
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-[10px] font-bold text-green-700">
-                  {t.name.charAt(0)}
+                
+                {/* BOLINHA COM LOGO PREENCHENDO TUDO */}
+                <div className="w-10 h-10 rounded-full border border-border overflow-hidden bg-white flex items-center justify-center shrink-0 relative">
+                  {t.image ? (
+                    <img 
+                      src={t.image} 
+                      alt={t.name} 
+                      className="absolute inset-0 w-full h-full object-cover"
+                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    />
+                  ) : (
+                    <span className="text-[11px] font-bold text-green-700">{t.name.charAt(0)}</span>
+                  )}
                 </div>
+
                 <div>
                   <p className="text-[11px] font-bold text-foreground">{t.name}</p>
                   <p className="text-[10px] text-muted-foreground">{t.role}</p>
@@ -158,17 +198,9 @@ export default function ProductPage() {
 
       <Footer />
       
-      {/* CSS para a Marquee no globals.css ou via Style Tag */}
       <style jsx global>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-          display: flex;
-          animation: marquee 30s linear infinite;
-          width: fit-content;
-        }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .animate-marquee { display: flex; animation: marquee 40s linear infinite; width: fit-content; }
       `}</style>
     </div>
   );
